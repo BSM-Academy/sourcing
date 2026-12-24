@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>Sourcing 1688 · BSM Academy</title>
-<meta name="description" content="Installe le skill Claude qui trouve un produit sur 1688 et calcule sa rentabilité.">
+<title>Sourcing Estimation · BSM Academy</title>
+<meta name="description" content="Installe le skill Claude qui trouve le prix d'usine d'un produit et estime sa rentabilité.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Space+Grotesk:wght@500;700&family=Jost:wght@400&display=swap" rel="stylesheet">
@@ -36,7 +36,7 @@ body{margin:0;background:var(--fond);color:var(--texte);font:17px/1.6 "DM Sans",
 .jauge i{display:block;height:100%;width:0;background:var(--sauge);transition:width .4s ease}
 .ecran{display:none;animation:entre .35s ease}
 .ecran.actif{display:block}
-@keyframes entre{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes entre{from{transform:translateY(10px)}to{transform:none}}
 @media (prefers-reduced-motion: reduce){.ecran{animation:none}.jauge i{transition:none}}
 .partie{display:inline-block;background:var(--sauge);color:var(--noir);font:700 12px "Space Grotesk";text-transform:uppercase;letter-spacing:.08em;padding:4px 10px;border-radius:99px;margin-bottom:14px}
 h1,h2,h3{font-family:"Space Grotesk",sans-serif;line-height:1.15;margin:0 0 14px;letter-spacing:-.01em}
@@ -78,7 +78,7 @@ summary{cursor:pointer;font-weight:700}
 .hote-corps::before{content:"";position:absolute;left:8%;right:8%;bottom:-6px;height:22px;border-radius:50%;background:var(--sauge);opacity:.45;filter:blur(6px)}
 .hote-corps img{position:relative;width:100%;height:auto;max-height:420px;object-fit:contain;object-position:bottom}
 .hote .bulle{align-self:center;border-radius:18px 18px 4px 18px;animation:entre .5s .35s ease both}
-@keyframes arrive{from{opacity:0;transform:translateX(24px)}to{opacity:1;transform:none}}
+@keyframes arrive{from{opacity:0;transform:translateX(24px)}to{transform:none}}
 .etat{font-size:15px;margin:8px 0 0;min-height:1.5em}
 .etat.ok{color:var(--vert);font-weight:700}
 .etat.ko{color:var(--alerte);font-weight:700}
@@ -108,18 +108,20 @@ summary{cursor:pointer;font-weight:700}
 .exemple td{padding:9px 14px;border-bottom:1px solid var(--trait)}
 .exemple td:last-child{text-align:right;font-weight:700;font-family:"Space Grotesk";white-space:nowrap}
 .exemple tr:last-child td{border:0}
+.beta{background:var(--sauge);color:var(--noir);font:700 11px "Space Grotesk";text-transform:uppercase;letter-spacing:.06em;padding:3px 8px;border-radius:99px}
 </style>
 </head>
 <body>
 <main class="page">
-  <div class="haut"><div class="marque" aria-label="BSM Academy"><img src="img/bsm.png" alt=""><span>ACADEMY</span></div><span class="logo">Sourcing 1688</span><span></span><div class="jauge" aria-hidden="true"><i id="jauge"></i></div></div>
+  <div class="haut"><div class="marque" aria-label="BSM Academy"><img src="img/bsm.png" alt=""><span>ACADEMY</span></div><span class="logo">Sourcing Estimation<span class="beta">Bêta</span></span><span></span><div class="jauge" aria-hidden="true"><i id="jauge"></i></div></div>
 
   <section class="ecran" data-bouton="C'est parti">
     <span class="partie">Skill Claude</span>
     <h1>Trouve le prix d'usine de n'importe quel produit</h1>
-    <p>Tu colles le lien d'un concurrent. Claude trouve le produit sur <b>1688</b> et te dit si tu peux gagner de l'argent avec.</p>
-    <table class="exemple" aria-label="Exemple de résultat"><tr><td>Prix de vente du concurrent</td><td>49,90 €</td></tr><tr><td>Prix du produit sur 1688</td><td>6,29 €</td></tr><tr><td>Livraison estimée vers la France</td><td>≈ 14,40 €</td></tr><tr><td>Frais de paiement</td><td>1,80 €</td></tr><tr><td>Ce qu'il te reste pour payer la pub</td><td>27,42 €</td></tr><tr><td>ROAS à dépasser pour ne pas perdre</td><td>1,82</td></tr></table>
+    <p>Tu colles le lien d'un concurrent. Claude trouve le produit chez les <b>usines en Chine</b>, estime la livraison et te dit si tu peux gagner de l'argent avec.</p>
+    <table class="exemple" aria-label="Exemple de résultat"><tr><td>Prix de vente du concurrent</td><td>49,90 €</td></tr><tr><td>Prix du produit à l'usine</td><td>6,29 €</td></tr><tr><td>Livraison estimée vers la France</td><td>≈ 14,40 €</td></tr><tr><td>Frais de paiement</td><td>1,80 €</td></tr><tr><td>Ce qu'il te reste pour payer la pub</td><td>27,42 €</td></tr><tr><td>ROAS à dépasser pour ne pas perdre</td><td>1,82</td></tr></table>
     <p class="legende">Exemple avec un produit de 1,2 kg.</p>
+    <div class="astuce"><b>Version bêta.</b> L'outil est nouveau : il peut se tromper. Sers-t'en pour trier tes idées, et confirme les prix avec ton agent chinois avant de lancer. Un bug ? Dis-le dans le canal WhatsApp.</div>
     <p>L'installation se fait <b>une seule fois</b>, sur un <b>ordinateur</b>, en 4 étapes.</p>
     <p style="margin-bottom:0"><b>Comment tu t'appelles ?</b></p>
     <input class="grand" type="text" id="prenom" aria-label="Ton prénom" autocomplete="given-name" placeholder="Ton prénom">
@@ -129,18 +131,18 @@ summary{cursor:pointer;font-weight:700}
   <section class="ecran" data-bouton="Le skill est installé">
     <span class="partie">Étape 1 sur 4</span>
     <h2><span class="nom"></span>installe le skill</h2>
-    <p><b>A. Télécharge le fichier.</b> Dans le canal WhatsApp BSM, sur ton ordinateur, clique sur <code>sourcing-1688.zip</code> et enregistre-le dans <b>Téléchargements</b>. Ne l'ouvre pas.</p>
+    <p><b>A. Télécharge le fichier.</b> Dans le canal WhatsApp BSM, sur ton ordinateur, clique sur <code>sourcing-estimation.zip</code> et enregistre-le dans <b>Téléchargements</b>. Ne l'ouvre pas.</p>
     <p><b>B. Ouvre l'application Claude</b> avec ton compte Pro ou Max. Tu ne l'as pas ?</p>
     <a class="lien" href="https://claude.com/download" target="_blank" rel="noopener">Télécharger Claude</a>
     <p><b>C. Colle ce message dans Claude :</b></p>
-    <div class="bloc"><pre id="msgInstall">Installe le skill sourcing-1688.zip qui est dans mes Téléchargements : décompresse-le dans le dossier .claude/skills de mon dossier personnel.</pre><button class="copier" data-cible="msgInstall">Copier</button></div>
+    <div class="bloc"><pre id="msgInstall">Installe le skill sourcing-estimation.zip qui est dans mes Téléchargements : décompresse-le dans le dossier .claude/skills de mon dossier personnel.</pre><button class="copier" data-cible="msgInstall">Copier</button></div>
     <svg class="schema" viewBox="0 0 640 330" role="img" aria-label="Application Claude : onglet Code, choix Local et zone de message">
 <rect width="640" height="330" fill="#F6F5F1"/><rect width="180" height="330" fill="#ECEAE3"/>
 <circle cx="18" cy="18" r="5" fill="#E46962"/><circle cx="34" cy="18" r="5" fill="#E8B84B"/><circle cx="50" cy="18" r="5" fill="#72B66A"/>
 <text x="20" y="63" font-size="14" fill="#6b6b63" font-weight="400" text-anchor="start" font-family="DM Sans,system-ui,sans-serif">Chat</text><rect x="82" y="44" width="66" height="30" rx="8" fill="#fff"/><text x="115" y="64" font-size="14" fill="#0E100E" font-weight="700" text-anchor="middle" font-family="DM Sans,system-ui,sans-serif">Code</text><rect x="80" y="42" width="70" height="34" rx="9" fill="none" stroke="#E5484D" stroke-width="3"/><circle cx="158" cy="42" r="13" fill="#E5484D"/><text x="158" y="47" text-anchor="middle" font-size="15" font-weight="700" fill="#fff" font-family="DM Sans,system-ui,sans-serif">1</text>
 <text x="20" y="110" font-size="14" fill="#0E100E" font-weight="400" text-anchor="start" font-family="DM Sans,system-ui,sans-serif">+ Nouvelle session</text>
 <rect x="214" y="180" width="396" height="118" rx="14" fill="#fff" stroke="#D8D5CB"/>
-<text x="232" y="212" font-size="15" fill="#0E100E" font-weight="400" text-anchor="start" font-family="DM Sans,system-ui,sans-serif">Installe le skill sourcing-1688…</text>
+<text x="232" y="212" font-size="15" fill="#0E100E" font-weight="400" text-anchor="start" font-family="DM Sans,system-ui,sans-serif">Installe le skill sourcing-estimation…</text>
 <rect x="230" y="256" width="78" height="28" rx="8" fill="#F1EFE8"/><text x="269" y="275" font-size="13" fill="#0E100E" font-weight="400" text-anchor="middle" font-family="DM Sans,system-ui,sans-serif">Local</text><rect x="228" y="254" width="82" height="32" rx="9" fill="none" stroke="#E5484D" stroke-width="3"/><circle cx="318" cy="252" r="13" fill="#E5484D"/><text x="318" y="257" text-anchor="middle" font-size="15" font-weight="700" fill="#fff" font-family="DM Sans,system-ui,sans-serif">2</text>
 <circle cx="584" cy="270" r="15" fill="#C96442"/><path d="M584 277v-13m-5 5 5-6 5 6" stroke="#fff" stroke-width="2.4" fill="none"/><rect x="565" y="251" width="38" height="38" rx="9" fill="none" stroke="#E5484D" stroke-width="3"/><circle cx="560" cy="248" r="13" fill="#E5484D"/><text x="560" y="253" text-anchor="middle" font-size="15" font-weight="700" fill="#fff" font-family="DM Sans,system-ui,sans-serif">3</text>
 <text x="412" y="120" font-size="20" fill="#3b3b35" font-weight="500" text-anchor="middle" font-family="DM Sans,system-ui,sans-serif">Sur quoi on travaille ?</text>
@@ -155,7 +157,7 @@ summary{cursor:pointer;font-weight:700}
   <section class="ecran" data-bouton="J'ai mon compte Apify">
     <span class="partie">Étape 2 sur 4</span>
     <h2>Crée ton compte Apify</h2>
-    <p>Apify permet à Claude de chercher sur 1688 avec une photo. C'est <b>gratuit</b> et sans carte bancaire.</p>
+    <p>Apify permet à Claude de chercher le produit chez les usines à partir d'une photo. C'est <b>gratuit</b> et sans carte bancaire.</p>
     <ol>
       <li>Clique sur <b>Ouvrir Apify</b>.</li>
       <li>Inscris-toi avec <b>Google</b> ou ton e-mail.</li>
@@ -184,11 +186,11 @@ summary{cursor:pointer;font-weight:700}
     <span class="partie">Étape 4 sur 4</span>
     <h2>Enregistre ta clé</h2>
     <p>Copie d'abord ta clé, puis <b>écris à la main</b> ce petit message dans une <b>nouvelle session</b> Claude (onglet Code, en Local) :</p>
-    <div class="bloc"><pre style="padding-right:16px">enregistre ma clé Apify pour sourcing-1688</pre></div>
+    <div class="bloc"><pre style="padding-right:16px">enregistre ma clé Apify pour sourcing-estimation</pre></div>
     <p>Une petite fenêtre s'ouvre sur ton ordinateur :</p>
-    <svg class="schema" viewBox="0 0 640 230" role="img" aria-label="Petite fenêtre Sourcing 1688 où coller la clé Apify">
+    <svg class="schema" viewBox="0 0 640 230" role="img" aria-label="Petite fenêtre Sourcing Estimation où coller la clé Apify">
 <rect width="640" height="230" fill="#D5DECF"/><rect x="130" y="26" width="380" height="178" rx="14" fill="#fff" stroke="#C3CEBD"/>
-<text x="320" y="54" font-size="14" fill="#0E100E" font-weight="700" text-anchor="middle" font-family="DM Sans,system-ui,sans-serif">Sourcing 1688</text><text x="150" y="86" font-size="14" fill="#0E100E" font-weight="400" text-anchor="start" font-family="DM Sans,system-ui,sans-serif">Colle ta clé Apify (elle commence par apify_api_)</text>
+<text x="320" y="54" font-size="14" fill="#0E100E" font-weight="700" text-anchor="middle" font-family="DM Sans,system-ui,sans-serif">Sourcing Estimation</text><text x="150" y="86" font-size="14" fill="#0E100E" font-weight="400" text-anchor="start" font-family="DM Sans,system-ui,sans-serif">Colle ta clé Apify (elle commence par apify_api_)</text>
 <rect x="150" y="100" width="340" height="32" rx="6" fill="#fff" stroke="#9aa59a"/><text x="160" y="121" font-size="15" fill="#0E100E" font-weight="400" text-anchor="start" font-family="DM Sans,system-ui,sans-serif">••••••••••••••••••••</text><rect x="147" y="97" width="346" height="38" rx="9" fill="none" stroke="#E5484D" stroke-width="3"/><circle cx="130" cy="116" r="13" fill="#E5484D"/><text x="130" y="121" text-anchor="middle" font-size="15" font-weight="700" fill="#fff" font-family="DM Sans,system-ui,sans-serif">1</text>
 <rect x="262" y="154" width="100" height="32" rx="8" fill="#EEF0ED"/><text x="312" y="175" font-size="14" fill="#0E100E" font-weight="400" text-anchor="middle" font-family="DM Sans,system-ui,sans-serif">Annuler</text>
 <rect x="374" y="154" width="116" height="32" rx="8" fill="#2F6FE4"/><text x="432" y="175" font-size="14" fill="#fff" font-weight="700" text-anchor="middle" font-family="DM Sans,system-ui,sans-serif">Enregistrer</text><rect x="371" y="151" width="122" height="38" rx="9" fill="none" stroke="#E5484D" stroke-width="3"/><circle cx="510" cy="170" r="13" fill="#E5484D"/><text x="510" y="175" text-anchor="middle" font-size="15" font-weight="700" fill="#fff" font-family="DM Sans,system-ui,sans-serif">2</text>
@@ -221,7 +223,7 @@ summary{cursor:pointer;font-weight:700}
     <div class="astuce"><b>Une session par produit.</b> Garde cette page en favori pour préparer ton prochain message.</div>
     <h2 style="font-size:22px;margin-top:26px">Un souci ?</h2>
     <details><summary>Claude ne connaît pas le skill</summary><p>Ferme complètement l'application Claude, rouvre-la, puis démarre une nouvelle session en <b>Local</b>. Si ça continue, refais l'étape 1.</p></details>
-    <details><summary>Claude ne trouve pas le fichier zip</summary><p>Vérifie que <code>sourcing-1688.zip</code> est bien dans <b>Téléchargements</b>. Sur Mac, il a pu s'ouvrir tout seul : dis à Claude d'installer le dossier <code>sourcing-1688</code>.</p></details>
+    <details><summary>Claude ne trouve pas le fichier zip</summary><p>Vérifie que <code>sourcing-estimation.zip</code> est bien dans <b>Téléchargements</b>. Sur Mac, il a pu s'ouvrir tout seul : dis à Claude d'installer le dossier <code>sourcing-estimation</code>.</p></details>
     <details><summary>Claude me demande d'installer Python, Git ou Pillow</summary><p>Accepte : ce sont des outils gratuits dont le skill a besoin. Claude te guide.</p></details>
     <details><summary>Ma clé Apify est refusée</summary><p>Recopie-la avec l'icône de l'étape 3, puis refais l'étape 4.</p></details>
     <details><summary>Claude n'arrive pas à lire la page du concurrent</summary><p>Éteins ton VPN et réessaie. Sinon, envoie à Claude une capture des offres et l'adresse de la photo du produit (clic droit sur la photo, puis « Copier l'adresse de l'image »).</p></details>
@@ -282,7 +284,7 @@ summary{cursor:pointer;font-weight:700}
   lien.value=lire('dernier-lien'); if(lire('pays'))pays.value=lire('pays');
   function majLancer(){
     var u=lien.value.trim(), ok=/^https?:\/\/\S+\.\S+$/.test(u);
-    msg.textContent=ok?'Utilise le skill sourcing-1688. Source ce produit et dis-moi s\'il est rentable : '+u+(pays.value?' (mes clients sont en : '+pays.value+')':''):'';
+    msg.textContent=ok?'Utilise le skill sourcing-estimation. Source ce produit et dis-moi s\'il est rentable : '+u+(pays.value?' (mes clients sont en : '+pays.value+')':''):'';
     copie.disabled=!ok; copie.style.opacity=ok?1:.4;
     $('aideLien').textContent=ok?'':'Colle d\'abord le lien du produit. Il commence par https://';
   }
