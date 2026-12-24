@@ -136,14 +136,12 @@ summary{cursor:pointer;font-weight:700}
     <h3>Ce que tu vas faire dans ce tuto</h3>
     <p>Installer l'outil en <b>4 étapes</b>, une seule fois. Il te faut un <b>ordinateur</b> et un compte <b>Claude Pro ou Max</b>. Le reste est gratuit.</p>
     <div class="astuce"><b>Version bêta.</b> Ce sont des estimations : confirme toujours les prix avec ton agent chinois. Un bug ? Dis-le dans le canal WhatsApp.</div>
-    <p style="margin-bottom:0"><b>Comment tu t'appelles ?</b></p>
-    <input class="grand" type="text" id="prenom" aria-label="Ton prénom" autocomplete="given-name" placeholder="Ton prénom">
     <p class="doux petit" style="margin-top:8px">Tu peux fermer la page et revenir plus tard : ton avancement est gardé.</p>
   </section>
 
   <section class="ecran" data-bouton="Le skill est installé">
     <span class="partie">Étape 1 sur 4</span>
-    <h2><span class="nom"></span>installe le skill</h2>
+    <h2>Installe le skill</h2>
     <p><b>A. Télécharge le fichier.</b> Dans le canal WhatsApp BSM, sur ton ordinateur, clique sur <code>sourcing-estimation.zip</code> et enregistre-le dans <b>Téléchargements</b>. Ne l'ouvre pas.</p>
     <p><b>B. Ouvre l'application Claude</b> avec ton compte Pro ou Max. Tu ne l'as pas ?</p>
     <a class="lien" href="https://claude.com/download" target="_blank" rel="noopener">Télécharger Claude</a>
@@ -193,7 +191,7 @@ summary{cursor:pointer;font-weight:700}
     <p class="doux petit">Claude demande une autorisation ? Accepte. Tu ne vois pas la fenêtre ? Regarde derrière les autres.</p>
   </section>
 
-  <section class="ecran" data-bouton="Ma clé est enregistrée" data-etape="installe">
+  <section class="ecran" data-bouton="Ma clé est enregistrée">
     <span class="partie">Étape 4 sur 4</span>
     <h2>Colle ta clé dans la fenêtre</h2>
     <p><b>A. Copie ta clé</b> avec l'icône à droite :</p>
@@ -256,21 +254,8 @@ summary{cursor:pointer;font-weight:700}
   var ecrire=function(k,v){try{localStorage.setItem('sourcing-'+k,v)}catch(e){}};
   var $=function(id){return document.getElementById(id)};
   var ecrans=[].slice.call(document.querySelectorAll('.ecran'));
-  var suivant=$('suivant'), retour=$('retour'), prenom=$('prenom');
+  var suivant=$('suivant'), retour=$('retour');
   var i=Math.min(parseInt(lire('tuto'),10)||0, ecrans.length-1);
-  prenom.value=lire('prenom');
-  // suivi formateur : prénom + étape, une fois par étape, au formulaire Google de suivi BSM Academy
-  var SUIVI='https://docs.google.com/forms/d/e/1FAIpQLSchD1c4E1w4WVzkTA_DuHZreRPDqZhlw8uf0kC3Ia4udKRSqg/formResponse';
-  function suivi(etape){
-    var p=prenom.value.trim(); if(!p||lire('suivi-'+etape))return;
-    try{fetch(SUIVI,{method:'POST',mode:'no-cors',body:new URLSearchParams({'entry.609854161':p,'entry.2108766158':'','entry.264842827':etape})}).then(function(){ecrire('suivi-'+etape,'1')},function(){})}catch(e){}
-  }
-  function noms(){
-    var p=prenom.value.trim();
-    document.querySelectorAll('.nom').forEach(function(e){e.textContent=p?p+', ':''});
-    document.querySelectorAll('.nom-seul').forEach(function(e){e.textContent=p});
-    if(i===0)suivant.disabled=!p;
-  }
   function montre(n,haut){
     i=n; ecrire('tuto',String(i));
     ecrans.forEach(function(e,k){e.classList.toggle('actif',k===i)});
@@ -279,15 +264,10 @@ summary{cursor:pointer;font-weight:700}
     $('actions').style.display=fin?'none':'flex';
     suivant.textContent=e.dataset.bouton||'Continuer';
     retour.style.visibility=i===0?'hidden':'visible';
-    suivant.disabled=false; noms(); majLancer();
+    majLancer();
     if(haut!==false)window.scrollTo({top:0,behavior:'smooth'});
-    if(i===0)setTimeout(function(){prenom.focus({preventScroll:true})},50);
   }
-  prenom.addEventListener('input',function(){ecrire('prenom',prenom.value);noms()});
-  prenom.addEventListener('keydown',function(ev){if(ev.key==='Enter'&&prenom.value.trim()){suivi('Sourcing · 1. A commencé');montre(1)}});
   suivant.addEventListener('click',function(){
-    if(i===0)suivi('Sourcing · 1. A commencé');
-    if(ecrans[i].dataset.etape==='installe')suivi('Sourcing · 2. Installation terminée');
     if(i<ecrans.length-1)montre(i+1);
   });
   retour.addEventListener('click',function(){if(i>0)montre(i-1)});
@@ -304,7 +284,6 @@ summary{cursor:pointer;font-weight:700}
   }
   lien.addEventListener('input',function(){ecrire('dernier-lien',lien.value.trim());majLancer()});
   pays.addEventListener('change',function(){ecrire('pays',pays.value);majLancer()});
-  copie.addEventListener('click',function(){suivi('Sourcing · 3. Premier produit lancé')});
 
   document.querySelectorAll('.copier').forEach(function(b){
     b.addEventListener('click',function(){
