@@ -168,38 +168,39 @@ summary{cursor:pointer;font-weight:700}
     <div class="astuce">Une recherche coûte environ <b>0,01 €</b>, et Apify t'offre environ <b>5 €</b> de crédits chaque mois.</div>
   </section>
 
-  <section class="ecran" data-bouton="J'ai copié ma clé">
+  <section class="ecran" data-bouton="La fenêtre est ouverte">
     <span class="partie">Étape 3 sur 4</span>
-    <h2>Copie ta clé Apify</h2>
+    <h2>Ouvre la fenêtre de la clé</h2>
+    <ol>
+      <li>Dans Claude, onglet <b>Code</b>, clique sur <b>Nouvelle session</b>.</li>
+      <li>Copie ce message, colle-le et envoie-le :</li>
+    </ol>
+    <div class="bloc"><pre id="msgCle">Enregistre ma clé Apify pour sourcing-estimation</pre><button class="copier" data-cible="msgCle">Copier</button></div>
+    <p>Une petite fenêtre <b>Sourcing Estimation</b> s'ouvre sur ton ordinateur. <b>Laisse-la ouverte</b> et passe à la suite.</p>
+    <p class="doux petit">Claude demande une autorisation ? Accepte. Tu ne vois pas la fenêtre ? Regarde derrière les autres.</p>
+  </section>
+
+  <section class="ecran" data-bouton="Ma clé est enregistrée" data-etape="installe">
+    <span class="partie">Étape 4 sur 4</span>
+    <h2>Colle ta clé dans la fenêtre</h2>
+    <p><b>A. Copie ta clé</b> avec l'icône à droite :</p>
     <a class="lien" href="https://console.apify.com/settings/integrations" target="_blank" rel="noopener">Ouvrir ma clé Apify</a>
     <svg class="schema" viewBox="0 0 640 210" role="img" aria-label="Page Apify : bouton copier à droite de la clé">
 <rect width="640" height="210" fill="#fff"/><text x="28" y="42" font-size="20" fill="#0E100E" font-weight="700" text-anchor="start" font-family="DM Sans,system-ui,sans-serif">API &amp; Integrations</text>
 <rect x="28" y="64" width="584" height="118" rx="12" fill="none" stroke="#D5DAE1"/><text x="48" y="95" font-size="15" fill="#0E100E" font-weight="700" text-anchor="start" font-family="DM Sans,system-ui,sans-serif">Personal API tokens</text>
 <rect x="48" y="114" width="420" height="42" rx="8" fill="#F3F5F8"/><text x="64" y="140" font-size="15" fill="#4b5563" font-weight="400" text-anchor="start" font-family="DM Sans,system-ui,sans-serif">apify_api_••••••••••••••••••••••••</text>
 <rect x="484" y="114" width="42" height="42" rx="8" fill="#F3F5F8"/><rect x="497" y="126" width="12" height="14" rx="2" fill="#F3F5F8" stroke="#0E100E" stroke-width="1.8"/><rect x="501" y="130" width="12" height="14" rx="2" fill="#F3F5F8" stroke="#0E100E" stroke-width="1.8"/><rect x="481" y="111" width="48" height="48" rx="9" fill="none" stroke="#E5484D" stroke-width="3"/><circle cx="544" cy="112" r="13" fill="#E5484D"/><text x="544" y="117" text-anchor="middle" font-size="15" font-weight="700" fill="#fff" font-family="DM Sans,system-ui,sans-serif">1</text>
-</svg><p class="legende">Dessin simplifié de la page Apify.</p>
-    <ol><li>Clique sur l'icône <b>copier</b>, à droite de ta clé. C'est tout.</li></ol>
-    <div class="attention"><b>Ta clé est secrète.</b> Ne l'envoie à personne et ne la colle jamais dans une conversation, même avec Claude. L'étape suivante te montre où la coller.</div>
-  </section>
-
-  <section class="ecran" data-bouton="Ma clé est enregistrée" data-etape="installe">
-    <span class="partie">Étape 4 sur 4</span>
-    <h2>Enregistre ta clé</h2>
-    <p>Copie d'abord ta clé, puis <b>écris à la main</b> ce petit message dans une <b>nouvelle session</b> Claude (onglet Code, en Local) :</p>
-    <div class="bloc"><pre style="padding-right:16px">enregistre ma clé Apify pour sourcing-estimation</pre></div>
-    <p>Une petite fenêtre s'ouvre sur ton ordinateur :</p>
+</svg><p class="legende">La page Apify (dessin simplifié).</p>
+    <p><b>B. Colle-la dans la petite fenêtre</b>, puis clique sur <b>Enregistrer</b> :</p>
     <svg class="schema" viewBox="0 0 640 230" role="img" aria-label="Petite fenêtre Sourcing Estimation où coller la clé Apify">
 <rect width="640" height="230" fill="#D5DECF"/><rect x="130" y="26" width="380" height="178" rx="14" fill="#fff" stroke="#C3CEBD"/>
 <text x="320" y="54" font-size="14" fill="#0E100E" font-weight="700" text-anchor="middle" font-family="DM Sans,system-ui,sans-serif">Sourcing Estimation</text><text x="150" y="86" font-size="14" fill="#0E100E" font-weight="400" text-anchor="start" font-family="DM Sans,system-ui,sans-serif">Colle ta clé Apify (elle commence par apify_api_)</text>
 <rect x="150" y="100" width="340" height="32" rx="6" fill="#fff" stroke="#9aa59a"/><text x="160" y="121" font-size="15" fill="#0E100E" font-weight="400" text-anchor="start" font-family="DM Sans,system-ui,sans-serif">••••••••••••••••••••</text><rect x="147" y="97" width="346" height="38" rx="9" fill="none" stroke="#E5484D" stroke-width="3"/><circle cx="130" cy="116" r="13" fill="#E5484D"/><text x="130" y="121" text-anchor="middle" font-size="15" font-weight="700" fill="#fff" font-family="DM Sans,system-ui,sans-serif">1</text>
 <rect x="262" y="154" width="100" height="32" rx="8" fill="#EEF0ED"/><text x="312" y="175" font-size="14" fill="#0E100E" font-weight="400" text-anchor="middle" font-family="DM Sans,system-ui,sans-serif">Annuler</text>
 <rect x="374" y="154" width="116" height="32" rx="8" fill="#2F6FE4"/><text x="432" y="175" font-size="14" fill="#fff" font-weight="700" text-anchor="middle" font-family="DM Sans,system-ui,sans-serif">Enregistrer</text><rect x="371" y="151" width="122" height="38" rx="9" fill="none" stroke="#E5484D" stroke-width="3"/><circle cx="510" cy="170" r="13" fill="#E5484D"/><text x="510" y="175" text-anchor="middle" font-size="15" font-weight="700" fill="#fff" font-family="DM Sans,system-ui,sans-serif">2</text>
-</svg><p class="legende">Sur Windows, le bouton s'appelle « OK ».</p>
-    <ol>
-      <li>Colle ta clé dans la case. Elle s'affiche en petits points, c'est normal.</li>
-      <li>Clique sur <b>Enregistrer</b>.</li>
-    </ol>
-    <p>Claude te répond que la clé est enregistrée. Tu ne vois pas la fenêtre ? Regarde derrière les autres.</p>
+</svg><p class="legende">Sur Windows, la clé reste visible et le bouton s'appelle « OK ».</p>
+    <p>Claude te confirme qu'elle est enregistrée.</p>
+    <div class="attention"><b>Ta clé est secrète.</b> Colle-la seulement dans cette fenêtre, jamais dans la conversation.</div>
   </section>
 
   <section class="ecran" data-fin>
@@ -225,7 +226,7 @@ summary{cursor:pointer;font-weight:700}
     <details><summary>Claude ne connaît pas le skill</summary><p>Ferme complètement l'application Claude, rouvre-la, puis démarre une nouvelle session en <b>Local</b>. Si ça continue, refais l'étape 1.</p></details>
     <details><summary>Claude ne trouve pas le fichier zip</summary><p>Vérifie que <code>sourcing-estimation.zip</code> est bien dans <b>Téléchargements</b>. Sur Mac, il a pu s'ouvrir tout seul : dis à Claude d'installer le dossier <code>sourcing-estimation</code>.</p></details>
     <details><summary>Claude me demande d'installer Python, Git ou Pillow</summary><p>Accepte : ce sont des outils gratuits dont le skill a besoin. Claude te guide.</p></details>
-    <details><summary>Ma clé Apify est refusée</summary><p>Recopie-la avec l'icône de l'étape 3, puis refais l'étape 4.</p></details>
+    <details><summary>Ma clé Apify est refusée</summary><p>Refais l'étape 3 pour rouvrir la fenêtre, puis l'étape 4.</p></details>
     <details><summary>Claude n'arrive pas à lire la page du concurrent</summary><p>Éteins ton VPN et réessaie. Sinon, envoie à Claude une capture des offres et l'adresse de la photo du produit (clic droit sur la photo, puis « Copier l'adresse de l'image »).</p></details>
     <details><summary>Mes crédits Apify sont épuisés</summary><p>Ils reviennent le mois suivant. Rien n'est débité sans carte bancaire.</p></details>
     <p style="margin-top:18px"><button class="retour" id="recommencer">Revoir l'installation</button></p>
