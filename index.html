@@ -109,6 +109,11 @@ summary{cursor:pointer;font-weight:700}
 .exemple td:last-child{text-align:right;font-weight:700;font-family:"Space Grotesk";white-space:nowrap}
 .exemple tr:last-child td{border:0}
 .beta{background:var(--sauge);color:var(--noir);font:700 11px "Space Grotesk";text-transform:uppercase;letter-spacing:.06em;padding:3px 8px;border-radius:99px}
+.intro{font-size:19px;line-height:1.5}
+.ecran h3{margin-top:26px}
+.etapes{list-style:none;padding:0;counter-reset:e}
+.etapes li{counter-increment:e;position:relative;padding-left:44px;margin:14px 0;min-height:30px}
+.etapes li::before{content:counter(e);position:absolute;left:0;top:-1px;width:30px;height:30px;border-radius:50%;background:var(--sauge);color:var(--noir);display:grid;place-items:center;font:700 15px "Space Grotesk"}
 </style>
 </head>
 <body>
@@ -116,13 +121,21 @@ summary{cursor:pointer;font-weight:700}
   <div class="haut"><div class="marque" aria-label="BSM Academy"><img src="img/bsm.png" alt=""><span>ACADEMY</span></div><span class="logo">Sourcing Estimation<span class="beta">Bêta</span></span><span></span><div class="jauge" aria-hidden="true"><i id="jauge"></i></div></div>
 
   <section class="ecran" data-bouton="C'est parti">
-    <span class="partie">Skill Claude</span>
-    <h1>Trouve le prix d'usine de n'importe quel produit</h1>
-    <p>Tu colles le lien d'un concurrent. Claude trouve le produit chez les <b>usines en Chine</b>, estime la livraison et te dit si tu peux gagner de l'argent avec.</p>
+    <span class="partie">Tuto</span>
+    <h1>Sourcing Estimation</h1>
+    <p class="intro">Un outil à ajouter à Claude. Il estime combien te coûte un produit, livraison comprise, et te dit si tu peux gagner de l'argent avec.</p>
+    <h3>Comment ça marche</h3>
+    <ol class="etapes">
+      <li><b>Tu colles le lien</b> d'un produit concurrent.</li>
+      <li><b>Claude cherche le même produit</b> chez les usines en Chine et estime la livraison jusqu'à ton client.</li>
+      <li><b>Tu reçois tes chiffres</b>, et un message prêt à envoyer à ton agent chinois.</li>
+    </ol>
+    <h3>Ce que tu obtiens</h3>
     <table class="exemple" aria-label="Exemple de résultat"><tr><td>Prix de vente du concurrent</td><td>49,90 €</td></tr><tr><td>Prix du produit à l'usine</td><td>6,29 €</td></tr><tr><td>Livraison estimée vers la France</td><td>≈ 14,40 €</td></tr><tr><td>Frais de paiement</td><td>1,80 €</td></tr><tr><td>Ce qu'il te reste pour payer la pub</td><td>27,42 €</td></tr><tr><td>ROAS à dépasser pour ne pas perdre</td><td>1,82</td></tr></table>
     <p class="legende">Exemple avec un produit de 1,2 kg.</p>
-    <div class="astuce"><b>Version bêta.</b> L'outil est nouveau : il peut se tromper. Sers-t'en pour trier tes idées, et confirme les prix avec ton agent chinois avant de lancer. Un bug ? Dis-le dans le canal WhatsApp.</div>
-    <p>L'installation se fait <b>une seule fois</b>, sur un <b>ordinateur</b>, en 4 étapes.</p>
+    <h3>Ce que tu vas faire dans ce tuto</h3>
+    <p>Installer l'outil en <b>4 étapes</b>, une seule fois. Il te faut un <b>ordinateur</b> et un compte <b>Claude Pro ou Max</b>. Le reste est gratuit.</p>
+    <div class="astuce"><b>Version bêta.</b> Ce sont des estimations : confirme toujours les prix avec ton agent chinois. Un bug ? Dis-le dans le canal WhatsApp.</div>
     <p style="margin-bottom:0"><b>Comment tu t'appelles ?</b></p>
     <input class="grand" type="text" id="prenom" aria-label="Ton prénom" autocomplete="given-name" placeholder="Ton prénom">
     <p class="doux petit" style="margin-top:8px">Tu peux fermer la page et revenir plus tard : ton avancement est gardé.</p>
