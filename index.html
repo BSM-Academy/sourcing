@@ -114,29 +114,30 @@ summary{cursor:pointer;font-weight:700}
 .etapes{list-style:none;padding:0;counter-reset:e}
 .etapes li{counter-increment:e;position:relative;padding-left:44px;margin:14px 0;min-height:30px}
 .etapes li::before{content:counter(e);position:absolute;left:0;top:-1px;width:30px;height:30px;border-radius:50%;background:var(--sauge);color:var(--noir);display:grid;place-items:center;font:700 15px "Space Grotesk"}
+.plan{list-style:none;padding:4px 18px;margin:22px 0;counter-reset:p;background:var(--carte);border:1px solid var(--trait);border-radius:18px}
+.plan li{counter-increment:p;display:flex;align-items:center;gap:14px;margin:0;padding:13px 0;font-weight:500;border-bottom:1px solid var(--trait)}
+.plan li:last-child{border:0}
+.plan li::before{content:counter(p);flex:none;width:32px;height:32px;border-radius:50%;background:var(--sauge);color:var(--noir);display:grid;place-items:center;font:700 15px "Space Grotesk"}
+.plan .fin::before{content:"✓"}
 </style>
 </head>
 <body>
 <main class="page">
   <div class="haut"><div class="marque" aria-label="BSM Academy"><img src="img/bsm.png" alt=""><span>ACADEMY</span></div><span class="logo">COGS Express<span class="beta">Bêta</span></span><span></span><div class="jauge" aria-hidden="true"><i id="jauge"></i></div></div>
 
-  <section class="ecran" data-bouton="C'est parti">
-    <span class="partie">Tuto</span>
-    <h1>COGS Express</h1>
-    <p class="intro">Un outil à ajouter à Claude. Il estime combien te coûte un produit, livraison comprise, et te dit si tu peux gagner de l'argent avec.</p>
-    <h3>Comment ça marche</h3>
-    <ol class="etapes">
-      <li><b>Tu colles le lien</b> d'un produit concurrent.</li>
-      <li><b>Claude cherche le même produit</b> chez les usines en Chine et estime la livraison jusqu'à ton client.</li>
-      <li><b>Tu reçois tes chiffres</b>, et un message prêt à envoyer à ton agent chinois.</li>
+  <section class="ecran" data-bouton="Commencer l'étape 1">
+    <span class="partie">Tuto d'installation</span>
+    <h1>Installe COGS Express dans Claude</h1>
+    <p class="intro">L'outil qui estime ta marge à partir du lien d'un produit concurrent.</p>
+    <ol class="plan">
+      <li>Installe le skill</li>
+      <li>Crée ton compte Apify gratuit</li>
+      <li>Ouvre la fenêtre de la clé</li>
+      <li>Colle ta clé</li>
+      <li class="fin">Source ton premier produit</li>
     </ol>
-    <h3>Ce que tu obtiens</h3>
-    <table class="exemple" aria-label="Exemple de résultat"><tr><td>Prix de vente du concurrent</td><td>162,06 €</td></tr><tr><td>Produit</td><td>≈ 21,25 €</td></tr><tr><td>Livraison vers la France</td><td>≈ 41,92 €</td></tr><tr><td>COGS (produit + livraison)</td><td>63,17 €</td></tr><tr><td>Multiplicateur</td><td>2,57</td></tr><tr><td>ROAS BE : en dessous, tu perds de l'argent</td><td>1,72</td></tr><tr><td>ROAS TARGET : pour garder 20 % de bénéfice</td><td>2,63</td></tr></table>
-    <p class="legende">Exemple : un pack de 3,4 kg, avec 3 % de frais de paiement. Les montants avec ≈ sont estimés, avec 15 % de sécurité.</p>
-    <h3>Ce que tu vas faire dans ce tuto</h3>
-    <p>Installer l'outil en <b>4 étapes</b>, une seule fois. Il te faut un <b>ordinateur</b> et un compte <b>Claude Pro ou Max</b>. Le reste est gratuit.</p>
-    <div class="astuce"><b>Version bêta.</b> Ce sont des estimations : confirme toujours les prix avec ton agent chinois.</div>
-    <p class="doux petit" style="margin-top:8px">Tu peux fermer la page et revenir plus tard : ton avancement est gardé.</p>
+    <p><b>Il te faut :</b> un ordinateur et un compte Claude Pro ou Max.</p>
+    <p class="doux petit">Version bêta : les prix sont des estimations.</p>
   </section>
 
   <section class="ecran" data-bouton="Le skill est installé">
