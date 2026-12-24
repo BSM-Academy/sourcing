@@ -267,7 +267,7 @@ summary{cursor:pointer;font-weight:700}
     retour.style.visibility=i===0?'hidden':'visible';
     suivant.disabled=false; noms(); majLancer();
     if(haut!==false)window.scrollTo({top:0,behavior:'smooth'});
-    if(i===0)setTimeout(function(){prenom.focus()},50);
+    if(i===0)setTimeout(function(){prenom.focus({preventScroll:true})},50);
   }
   prenom.addEventListener('input',function(){ecrire('prenom',prenom.value);noms()});
   prenom.addEventListener('keydown',function(ev){if(ev.key==='Enter'&&prenom.value.trim()){suivi('Sourcing · 1. A commencé');montre(1)}});
