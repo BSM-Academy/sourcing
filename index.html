@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Sourcing 1688 · BSM Academy</title>
+<meta name="description" content="Installe le skill Claude qui trouve un produit sur 1688 et calcule sa rentabilité.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Space+Grotesk:wght@500;700&family=Jost:wght@400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --sauge:#9DB89A; --sauge-fond:#D5DECF; --noir:#0E100E; --alerte:#E5484D; --orange:#E8A33D; --vert:#4F8A4B;
+  --fond:#EEF2EB; --texte:#0E100E; --gris:#4A524A; --trait:#C3CEBD; --carte:#FFFFFF;
+  --bouton:#0E100E; --bouton-texte:#FFFFFF;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --fond:#121512; --texte:#E8EFE5; --gris:#A9B5A6; --trait:#2E362D; --carte:#1B201B; --sauge-fond:#26302A;
+    --bouton:#9DB89A; --bouton-texte:#0E100E; --vert:#8CC487;
+  }
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:var(--fond);color:var(--texte);font:17px/1.6 "DM Sans",system-ui,sans-serif}
+.page{max-width:640px;margin:0 auto;padding:20px 16px 40px;min-height:100%;display:flex;flex-direction:column}
+.haut{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px;margin-bottom:28px}
+.marque{justify-self:start;display:flex;align-items:center;gap:8px}
+.marque img{width:30px;height:30px}
+.marque span{font:400 16px "Jost",sans-serif;letter-spacing:.06em}
+@media (max-width:560px){.marque span{display:none}}
+.logo{display:flex;align-items:center;gap:8px;font:700 15px "Space Grotesk";letter-spacing:.02em;white-space:nowrap}
+.logo img{width:30px;height:30px;border-radius:50%;object-fit:cover;border:2px solid var(--sauge)}
+.jauge{grid-column:1/-1;height:6px;background:var(--sauge-fond);border-radius:99px;overflow:hidden}
+.jauge i{display:block;height:100%;width:0;background:var(--sauge);transition:width .4s ease}
+.ecran{display:none;animation:entre .35s ease}
+.ecran.actif{display:block}
+@keyframes entre{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion: reduce){.ecran{animation:none}.jauge i{transition:none}}
+.partie{display:inline-block;background:var(--sauge);color:var(--noir);font:700 12px "Space Grotesk";text-transform:uppercase;letter-spacing:.08em;padding:4px 10px;border-radius:99px;margin-bottom:14px}
+h1,h2,h3{font-family:"Space Grotesk",sans-serif;line-height:1.15;margin:0 0 14px;letter-spacing:-.01em}
+h1{font-size:clamp(30px,7vw,42px)}
+h2{font-size:clamp(25px,5.5vw,32px)}
+h3{font-size:21px;margin-bottom:10px}
+p{margin:0 0 14px}
+.doux{color:var(--gris)}
+.petit{font-size:14px}
+a{color:inherit;text-decoration-color:var(--sauge);text-underline-offset:3px;text-decoration-thickness:2px}
+ol{padding-left:22px;margin:0 0 14px}
+li{margin:8px 0}
+code{font:14.5px ui-monospace,Menlo,monospace;background:var(--sauge-fond);padding:1px 6px;border-radius:6px}
+input,select{font:inherit;color:var(--texte);background:var(--carte);border:2px solid var(--trait);border-radius:10px;padding:8px 10px}
+input:focus,select:focus{outline:none;border-color:var(--sauge)}
+input.grand{width:100%;font-size:20px;padding:14px 16px;border-radius:12px;margin:6px 0 4px}
+.attention{border-left:4px solid var(--alerte);background:var(--carte);padding:12px 14px;border-radius:8px;margin:14px 0;font-size:16px}
+.astuce{border-left:4px solid var(--sauge);background:var(--sauge-fond);padding:12px 14px;border-radius:8px;margin:14px 0;font-size:16px}
+.lien{display:inline-block;background:var(--carte);border:2px solid var(--noir);color:var(--texte);text-decoration:none;font-weight:700;padding:11px 18px;border-radius:12px;margin:4px 0 14px}
+.lien::after{content:" ↗"}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .lien{border-color:var(--sauge)}}
+.services{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0 16px}
+.service{background:var(--carte);border:1px solid var(--trait);border-radius:12px;padding:10px 12px;font-size:15px;line-height:1.4}
+.service b{display:block;font-family:"Space Grotesk"}
+.service span{color:var(--gris)}
+.actions{display:flex;align-items:center;gap:16px;margin-top:22px}
+.suivant,.btn{font:700 18px "DM Sans";background:var(--bouton);color:var(--bouton-texte);border:0;border-radius:14px;padding:15px 26px;cursor:pointer}
+.btn{font-size:16px;padding:12px 20px;border-radius:12px}
+.btn.clair{background:var(--carte);color:var(--texte);border:2px solid var(--trait)}
+.btn.mini{font-size:14px;padding:7px 12px;border-radius:9px}
+.suivant:disabled,.btn:disabled{opacity:.35;cursor:not-allowed}
+.retour{font:500 15px "DM Sans";background:none;border:0;color:var(--gris);cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+details{border-top:1px solid var(--trait);padding:12px 0}
+summary{cursor:pointer;font-weight:700}
+.bulle{position:relative;background:var(--carte);border:1px solid var(--trait);border-radius:18px 18px 18px 4px;padding:12px 16px;font-size:16px;line-height:1.5}
+.bulle b{font-family:"Space Grotesk"}
+.hote{display:grid;grid-template-columns:1fr 40%;align-items:end;gap:6px;margin:0 0 6px}
+.hote-corps{position:relative;display:flex;justify-content:center;animation:arrive .6s ease both}
+.hote-corps::before{content:"";position:absolute;left:8%;right:8%;bottom:-6px;height:22px;border-radius:50%;background:var(--sauge);opacity:.45;filter:blur(6px)}
+.hote-corps img{position:relative;width:100%;height:auto;max-height:420px;object-fit:contain;object-position:bottom}
+.hote .bulle{align-self:center;border-radius:18px 18px 4px 18px;animation:entre .5s .35s ease both}
+@keyframes arrive{from{opacity:0;transform:translateX(24px)}to{opacity:1;transform:none}}
+.etat{font-size:15px;margin:8px 0 0;min-height:1.5em}
+.etat.ok{color:var(--vert);font-weight:700}
+.etat.ko{color:var(--alerte);font-weight:700}
+.cote{display:none}
+.bas{margin-top:auto;padding-top:30px;font-size:13px;color:var(--gris);text-align:center}
+.signature{display:flex;align-items:center;justify-content:center;gap:6px}
+.signature img{width:16px;height:16px}
+
+.bloc{position:relative;margin:12px 0 16px}
+.bloc pre{background:#0E100E;color:#E8EFE5;border-radius:12px;padding:14px 16px;padding-right:100px;margin:0;overflow-x:auto;font:14.5px/1.55 ui-monospace,SFMono-Regular,Menlo,monospace;white-space:pre}
+.copier{position:absolute;top:8px;right:8px;font:700 14px "DM Sans";border:0;border-radius:8px;padding:8px 14px;background:var(--sauge);color:var(--noir);cursor:pointer}
+.capture{display:block;width:100%;border-radius:12px;border:1px solid var(--trait);margin:10px 0 14px}
+.capture.etroite{max-width:420px}
+.lancement{background:var(--carte);border:1px solid var(--trait);border-radius:16px;padding:18px;margin:14px 0}
+.lancement label{display:block;font-size:14px;font-weight:700;margin:0 0 6px}
+.lancement input,.lancement select{width:100%;margin-bottom:12px}
+.lancer-btn{display:inline-block;text-decoration:none;font:700 18px "DM Sans";background:var(--bouton);color:var(--bouton-texte);border-radius:14px;padding:15px 26px}
+.lancer-btn[aria-disabled=true]{opacity:.35;pointer-events:none}
+
+.page{max-width:720px}
+.ecran,.actions,.bas,.haut{width:100%}
+.logo::before{content:"";width:12px;height:12px;border-radius:3px;background:var(--sauge)}
+.bloc pre{white-space:pre-wrap;overflow-wrap:anywhere;min-height:54px}
+.schema{display:block;width:100%;height:auto;border:1px solid var(--trait);border-radius:14px;background:#fff;margin:12px 0 16px}
+.legende{font-size:13px;color:var(--gris);margin:-8px 0 16px}
+.exemple{width:100%;border-collapse:collapse;font-size:15px;background:var(--carte);border:1px solid var(--trait);border-radius:12px;overflow:hidden;margin:12px 0 16px}
+.exemple td{padding:9px 14px;border-bottom:1px solid var(--trait)}
+.exemple td:last-child{text-align:right;font-weight:700;font-family:"Space Grotesk";white-space:nowrap}
+.exemple tr:last-child td{border:0}
+</style>
+</head>
+<body>
+<main class="page">
+  <div class="haut"><div class="marque" aria-label="BSM Academy"><img src="img/bsm.png" alt=""><span>ACADEMY</span></div><span class="logo">Sourcing 1688</span><span></span><div class="jauge" aria-hidden="true"><i id="jauge"></i></div></div>
+
+  <section class="ecran" data-bouton="C'est parti">
+    <span class="partie">Skill Claude</span>
+    <h1>Trouve le prix d'usine de n'importe quel produit</h1>
+    <p>Tu colles le lien d'un concurrent. Claude trouve le produit sur <b>1688</b> et te dit si tu peux gagner de l'argent avec.</p>
+    <table class="exemple" aria-label="Exemple de résultat"><tr><td>Prix de vente du concurrent</td><td>49,90 €</td></tr><tr><td>Prix du produit sur 1688</td><td>6,29 €</td></tr><tr><td>Livraison estimée vers la France</td><td>≈ 14,40 €</td></tr><tr><td>Frais de paiement</td><td>1,80 €</td></tr><tr><td>Ce qu'il te reste pour payer la pub</td><td>27,42 €</td></tr><tr><td>ROAS à dépasser pour ne pas perdre</td><td>1,82</td></tr></table>
+    <p class="legende">Exemple avec un produit de 1,2 kg.</p>
+    <p>L'installation se fait <b>une seule fois</b>, sur un <b>ordinateur</b>, en 4 étapes.</p>
+    <p style="margin-bottom:0"><b>Comment tu t'appelles ?</b></p>
+    <input class="grand" type="text" id="prenom" aria-label="Ton prénom" autocomplete="given-name" placeholder="Ton prénom">
+    <p class="doux petit" style="margin-top:8px">Tu peux fermer la page et revenir plus tard : ton avancement est gardé.</p>
+  </section>
+
+  <section class="ecran" data-bouton="Le skill est installé">
+    <span class="partie">Étape 1 sur 4</span>
+    <h2><span class="nom"></span>installe le skill</h2>
+    <p><b>A. Télécharge le fichier.</b> Dans le canal WhatsApp BSM, sur ton ordinateur, clique sur <code>sourcing-1688.zip</code> et enregistre-le dans <b>Téléchargements</b>. Ne l'ouvre pas.</p>
+    <p><b>B. Ouvre l'application Claude</b> avec ton compte Pro ou Max. Tu ne l'as pas ?</p>
+    <a class="lien" href="https://claude.com/download" target="_blank" rel="noopener">Télécharger Claude</a>
+    <p><b>C. Colle ce message dans Claude :</b></p>
+    <div class="bloc"><pre id="msgInstall">Installe le skill sourcing-1688.zip qui est dans mes Téléchargements : décompresse-le dans le dossier .claude/skills de mon dossier personnel.</pre><button class="copier" data-cible="msgInstall">Copier</button></div>
+    <svg class="schema" viewBox="0 0 640 330" role="img" aria-label="Application Claude : onglet Code, choix Local et zone de message">
+<rect width="640" height="330" fill="#F6F5F1"/><rect width="180" height="330" fill="#ECEAE3"/>
+<circle cx="18" cy="18" r="5" fill="#E46962"/><circle cx="34" cy="18" r="5" fill="#E8B84B"/><circle cx="50" cy="18" r="5" fill="#72B66A"/>
+<text x="20" y="63" font-size="14" fill="#6b6b63" font-weight="400" text-anchor="start" font-family="DM Sans,system-ui,sans-serif">Chat</text><rect x="82" y="44" width="66" height="30" rx="8" fill="#fff"/><text x="115" y="64" font-size="14" fill="#0E100E" font-weight="700" text-anchor="middle" font-family="DM Sans,system-ui,sans-serif">Code</text><rect x="80" y="42" width="70" height="34" rx="9" fill="none" stroke="#E5484D" stroke-width="3"/><circle cx="158" cy="42" r="13" fill="#E5484D"/><text x="158" y="47" text-anchor="middle" font-size="15" font-weight="700" fill="#fff" font-family="DM Sans,system-ui,sans-serif">1</text>
+<text x="20" y="110" font-size="14" fill="#0E100E" font-weight="400" text-anchor="start" font-family="DM Sans,system-ui,sans-serif">+ Nouvelle session</text>
+<rect x="214" y="180" width="396" height="118" rx="14" fill="#fff" stroke="#D8D5CB"/>
+<text x="232" y="212" font-size="15" fill="#0E100E" font-weight="400" text-anchor="start" font-family="DM Sans,system-ui,sans-serif">Installe le skill sourcing-1688…</text>
+<rect x="230" y="256" width="78" height="28" rx="8" fill="#F1EFE8"/><text x="269" y="275" font-size="13" fill="#0E100E" font-weight="400" text-anchor="middle" font-family="DM Sans,system-ui,sans-serif">Local</text><rect x="228" y="254" width="82" height="32" rx="9" fill="none" stroke="#E5484D" stroke-width="3"/><circle cx="318" cy="252" r="13" fill="#E5484D"/><text x="318" y="257" text-anchor="middle" font-size="15" font-weight="700" fill="#fff" font-family="DM Sans,system-ui,sans-serif">2</text>
+<circle cx="584" cy="270" r="15" fill="#C96442"/><path d="M584 277v-13m-5 5 5-6 5 6" stroke="#fff" stroke-width="2.4" fill="none"/><rect x="565" y="251" width="38" height="38" rx="9" fill="none" stroke="#E5484D" stroke-width="3"/><circle cx="560" cy="248" r="13" fill="#E5484D"/><text x="560" y="253" text-anchor="middle" font-size="15" font-weight="700" fill="#fff" font-family="DM Sans,system-ui,sans-serif">3</text>
+<text x="412" y="120" font-size="20" fill="#3b3b35" font-weight="500" text-anchor="middle" font-family="DM Sans,system-ui,sans-serif">Sur quoi on travaille ?</text>
+</svg><p class="legende">Dessin simplifié : l'affichage peut un peu changer selon ta version de Claude.</p>
+    <ol>
+      <li>Clique sur l'onglet <b>Code</b>.</li>
+      <li>Sous la zone de message, choisis <b>Local</b>. Si Claude demande un dossier, prends <b>Documents</b>.</li>
+      <li>Colle le message et envoie-le. Si Claude demande une autorisation, accepte.</li>
+    </ol>
+  </section>
+
+  <section class="ecran" data-bouton="J'ai mon compte Apify">
+    <span class="partie">Étape 2 sur 4</span>
+    <h2>Crée ton compte Apify</h2>
+    <p>Apify permet à Claude de chercher sur 1688 avec une photo. C'est <b>gratuit</b> et sans carte bancaire.</p>
+    <ol>
+      <li>Clique sur <b>Ouvrir Apify</b>.</li>
+      <li>Inscris-toi avec <b>Google</b> ou ton e-mail.</li>
+      <li>S'il te pose des questions, réponds ce que tu veux.</li>
+      <li>Reste sur le plan <b>Free</b>.</li>
+    </ol>
+    <a class="lien" href="https://console.apify.com/sign-up" target="_blank" rel="noopener">Ouvrir Apify</a>
+    <div class="astuce">Une recherche coûte environ <b>0,01 €</b>, et Apify t'offre environ <b>5 €</b> de crédits chaque mois.</div>
+  </section>
+
+  <section class="ecran" data-bouton="J'ai copié ma clé">
+    <span class="partie">Étape 3 sur 4</span>
+    <h2>Copie ta clé Apify</h2>
+    <a class="lien" href="https://console.apify.com/settings/integrations" target="_blank" rel="noopener">Ouvrir ma clé Apify</a>
+    <svg class="schema" viewBox="0 0 640 210" role="img" aria-label="Page Apify : bouton copier à droite de la clé">
+<rect width="640" height="210" fill="#fff"/><text x="28" y="42" font-size="20" fill="#0E100E" font-weight="700" text-anchor="start" font-family="DM Sans,system-ui,sans-serif">API &amp; Integrations</text>
+<rect x="28" y="64" width="584" height="118" rx="12" fill="none" stroke="#D5DAE1"/><text x="48" y="95" font-size="15" fill="#0E100E" font-weight="700" text-anchor="start" font-family="DM Sans,system-ui,sans-serif">Personal API tokens</text>
+<rect x="48" y="114" width="420" height="42" rx="8" fill="#F3F5F8"/><text x="64" y="140" font-size="15" fill="#4b5563" font-weight="400" text-anchor="start" font-family="DM Sans,system-ui,sans-serif">apify_api_••••••••••••••••••••••••</text>
+<rect x="484" y="114" width="42" height="42" rx="8" fill="#F3F5F8"/><rect x="497" y="126" width="12" height="14" rx="2" fill="#F3F5F8" stroke="#0E100E" stroke-width="1.8"/><rect x="501" y="130" width="12" height="14" rx="2" fill="#F3F5F8" stroke="#0E100E" stroke-width="1.8"/><rect x="481" y="111" width="48" height="48" rx="9" fill="none" stroke="#E5484D" stroke-width="3"/><circle cx="544" cy="112" r="13" fill="#E5484D"/><text x="544" y="117" text-anchor="middle" font-size="15" font-weight="700" fill="#fff" font-family="DM Sans,system-ui,sans-serif">1</text>
+</svg><p class="legende">Dessin simplifié de la page Apify.</p>
+    <ol><li>Clique sur l'icône <b>copier</b>, à droite de ta clé. C'est tout.</li></ol>
+    <div class="attention"><b>Ta clé est secrète.</b> Ne l'envoie à personne et ne la colle jamais dans une conversation, même avec Claude. L'étape suivante te montre où la coller.</div>
+  </section>
+
+  <section class="ecran" data-bouton="Ma clé est enregistrée" data-etape="installe">
+    <span class="partie">Étape 4 sur 4</span>
+    <h2>Enregistre ta clé</h2>
+    <p>Copie d'abord ta clé, puis <b>écris à la main</b> ce petit message dans une <b>nouvelle session</b> Claude (onglet Code, en Local) :</p>
+    <div class="bloc"><pre style="padding-right:16px">enregistre ma clé Apify pour sourcing-1688</pre></div>
+    <p>Une petite fenêtre s'ouvre sur ton ordinateur :</p>
+    <svg class="schema" viewBox="0 0 640 230" role="img" aria-label="Petite fenêtre Sourcing 1688 où coller la clé Apify">
+<rect width="640" height="230" fill="#D5DECF"/><rect x="130" y="26" width="380" height="178" rx="14" fill="#fff" stroke="#C3CEBD"/>
+<text x="320" y="54" font-size="14" fill="#0E100E" font-weight="700" text-anchor="middle" font-family="DM Sans,system-ui,sans-serif">Sourcing 1688</text><text x="150" y="86" font-size="14" fill="#0E100E" font-weight="400" text-anchor="start" font-family="DM Sans,system-ui,sans-serif">Colle ta clé Apify (elle commence par apify_api_)</text>
+<rect x="150" y="100" width="340" height="32" rx="6" fill="#fff" stroke="#9aa59a"/><text x="160" y="121" font-size="15" fill="#0E100E" font-weight="400" text-anchor="start" font-family="DM Sans,system-ui,sans-serif">••••••••••••••••••••</text><rect x="147" y="97" width="346" height="38" rx="9" fill="none" stroke="#E5484D" stroke-width="3"/><circle cx="130" cy="116" r="13" fill="#E5484D"/><text x="130" y="121" text-anchor="middle" font-size="15" font-weight="700" fill="#fff" font-family="DM Sans,system-ui,sans-serif">1</text>
+<rect x="262" y="154" width="100" height="32" rx="8" fill="#EEF0ED"/><text x="312" y="175" font-size="14" fill="#0E100E" font-weight="400" text-anchor="middle" font-family="DM Sans,system-ui,sans-serif">Annuler</text>
+<rect x="374" y="154" width="116" height="32" rx="8" fill="#2F6FE4"/><text x="432" y="175" font-size="14" fill="#fff" font-weight="700" text-anchor="middle" font-family="DM Sans,system-ui,sans-serif">Enregistrer</text><rect x="371" y="151" width="122" height="38" rx="9" fill="none" stroke="#E5484D" stroke-width="3"/><circle cx="510" cy="170" r="13" fill="#E5484D"/><text x="510" y="175" text-anchor="middle" font-size="15" font-weight="700" fill="#fff" font-family="DM Sans,system-ui,sans-serif">2</text>
+</svg><p class="legende">Sur Windows, le bouton s'appelle « OK ».</p>
+    <ol>
+      <li>Colle ta clé dans la case. Elle s'affiche en petits points, c'est normal.</li>
+      <li>Clique sur <b>Enregistrer</b>.</li>
+    </ol>
+    <p>Claude te répond que la clé est enregistrée. Tu ne vois pas la fenêtre ? Regarde derrière les autres.</p>
+  </section>
+
+  <section class="ecran" data-fin>
+    <span class="partie">Prêt</span>
+    <h1>Source ton produit</h1>
+    <div class="lancement">
+      <label for="lienConcurrent">Le lien du produit concurrent</label>
+      <input type="url" id="lienConcurrent" placeholder="https://boutique.com/products/...">
+      <label for="paysClients">Où sont tes clients ?</label>
+      <select id="paysClients"><option>France</option><option>Belgique</option><option>Suisse</option><option>Allemagne</option><option>Autriche</option><option>Italie</option><option>Espagne</option><option>Portugal</option><option>Pays-Bas</option><option>Royaume-Uni</option><option>États-Unis</option><option>Canada</option><option>Australie</option><option>Émirats arabes unis</option><option>Arabie saoudite</option><option value="">Autre pays</option></select>
+      <label>Ton message pour Claude</label>
+      <div class="bloc"><pre id="message"></pre><button class="copier" data-cible="message">Copier</button></div>
+      <p class="doux petit" id="aideLien" style="margin:0"></p>
+    </div>
+    <ol>
+      <li>Clique sur <b>Copier</b>.</li>
+      <li>Dans Claude, onglet <b>Code</b>, ouvre une <b>nouvelle session</b>.</li>
+      <li>Colle le message et envoie-le.</li>
+    </ol>
+    <div class="attention"><b>La livraison est une estimation.</b> Le vrai prix final, c'est ton <b>agent chinois</b> qui te le donne. Claude te prépare le message à lui envoyer. Quand il répond, donne ses prix à Claude : il refait le calcul.</div>
+    <div class="astuce"><b>Une session par produit.</b> Garde cette page en favori pour préparer ton prochain message.</div>
+    <h2 style="font-size:22px;margin-top:26px">Un souci ?</h2>
+    <details><summary>Claude ne connaît pas le skill</summary><p>Ferme complètement l'application Claude, rouvre-la, puis démarre une nouvelle session en <b>Local</b>. Si ça continue, refais l'étape 1.</p></details>
+    <details><summary>Claude ne trouve pas le fichier zip</summary><p>Vérifie que <code>sourcing-1688.zip</code> est bien dans <b>Téléchargements</b>. Sur Mac, il a pu s'ouvrir tout seul : dis à Claude d'installer le dossier <code>sourcing-1688</code>.</p></details>
+    <details><summary>Claude me demande d'installer Python, Git ou Pillow</summary><p>Accepte : ce sont des outils gratuits dont le skill a besoin. Claude te guide.</p></details>
+    <details><summary>Ma clé Apify est refusée</summary><p>Recopie-la avec l'icône de l'étape 3, puis refais l'étape 4.</p></details>
+    <details><summary>Claude n'arrive pas à lire la page du concurrent</summary><p>Éteins ton VPN et réessaie. Sinon, envoie à Claude une capture des offres et l'adresse de la photo du produit (clic droit sur la photo, puis « Copier l'adresse de l'image »).</p></details>
+    <details><summary>Mes crédits Apify sont épuisés</summary><p>Ils reviennent le mois suivant. Rien n'est débité sans carte bancaire.</p></details>
+    <p style="margin-top:18px"><button class="retour" id="recommencer">Revoir l'installation</button></p>
+  </section>
+
+  <div class="actions" id="actions"><button class="suivant" id="suivant">Continuer</button><button class="retour" id="retour">Retour</button></div>
+  <div class="bas"><div class="signature"><img src="img/bsm.png" alt="">BSM Academy</div></div>
+</main>
+
+<script>
+(function(){
+  'use strict';
+  var lire=function(k){try{return localStorage.getItem('sourcing-'+k)||''}catch(e){return ''}};
+  var ecrire=function(k,v){try{localStorage.setItem('sourcing-'+k,v)}catch(e){}};
+  var $=function(id){return document.getElementById(id)};
+  var ecrans=[].slice.call(document.querySelectorAll('.ecran'));
+  var suivant=$('suivant'), retour=$('retour'), prenom=$('prenom');
+  var i=Math.min(parseInt(lire('tuto'),10)||0, ecrans.length-1);
+  prenom.value=lire('prenom');
+  // suivi formateur : prénom + étape, une fois par étape, au formulaire Google de suivi BSM Academy
+  var SUIVI='https://docs.google.com/forms/d/e/1FAIpQLSchD1c4E1w4WVzkTA_DuHZreRPDqZhlw8uf0kC3Ia4udKRSqg/formResponse';
+  function suivi(etape){
+    var p=prenom.value.trim(); if(!p||lire('suivi-'+etape))return;
+    try{fetch(SUIVI,{method:'POST',mode:'no-cors',body:new URLSearchParams({'entry.609854161':p,'entry.2108766158':'','entry.264842827':etape})}).then(function(){ecrire('suivi-'+etape,'1')},function(){})}catch(e){}
+  }
+  function noms(){
+    var p=prenom.value.trim();
+    document.querySelectorAll('.nom').forEach(function(e){e.textContent=p?p+', ':''});
+    document.querySelectorAll('.nom-seul').forEach(function(e){e.textContent=p});
+    if(i===0)suivant.disabled=!p;
+  }
+  function montre(n,haut){
+    i=n; ecrire('tuto',String(i));
+    ecrans.forEach(function(e,k){e.classList.toggle('actif',k===i)});
+    var e=ecrans[i], fin=e.hasAttribute('data-fin');
+    $('jauge').style.width=(100*i/(ecrans.length-1))+'%';
+    $('actions').style.display=fin?'none':'flex';
+    suivant.textContent=e.dataset.bouton||'Continuer';
+    retour.style.visibility=i===0?'hidden':'visible';
+    suivant.disabled=false; noms(); majLancer();
+    if(haut!==false)window.scrollTo({top:0,behavior:'smooth'});
+    if(i===0)setTimeout(function(){prenom.focus()},50);
+  }
+  prenom.addEventListener('input',function(){ecrire('prenom',prenom.value);noms()});
+  prenom.addEventListener('keydown',function(ev){if(ev.key==='Enter'&&prenom.value.trim()){suivi('Sourcing · 1. A commencé');montre(1)}});
+  suivant.addEventListener('click',function(){
+    if(i===0)suivi('Sourcing · 1. A commencé');
+    if(ecrans[i].dataset.etape==='installe')suivi('Sourcing · 2. Installation terminée');
+    if(i<ecrans.length-1)montre(i+1);
+  });
+  retour.addEventListener('click',function(){if(i>0)montre(i-1)});
+  $('recommencer').addEventListener('click',function(){montre(1)});
+
+  // message prêt à coller dans Claude
+  var lien=$('lienConcurrent'), pays=$('paysClients'), msg=$('message'), copie=document.querySelector('.copier[data-cible=message]');
+  lien.value=lire('dernier-lien'); if(lire('pays'))pays.value=lire('pays');
+  function majLancer(){
+    var u=lien.value.trim(), ok=/^https?:\/\/\S+\.\S+$/.test(u);
+    msg.textContent=ok?'Utilise le skill sourcing-1688. Source ce produit et dis-moi s\'il est rentable : '+u+(pays.value?' (mes clients sont en : '+pays.value+')':''):'';
+    copie.disabled=!ok; copie.style.opacity=ok?1:.4;
+    $('aideLien').textContent=ok?'':'Colle d\'abord le lien du produit. Il commence par https://';
+  }
+  lien.addEventListener('input',function(){ecrire('dernier-lien',lien.value.trim());majLancer()});
+  pays.addEventListener('change',function(){ecrire('pays',pays.value);majLancer()});
+  copie.addEventListener('click',function(){suivi('Sourcing · 3. Premier produit lancé')});
+
+  document.querySelectorAll('.copier').forEach(function(b){
+    b.addEventListener('click',function(){
+      var t=$(b.dataset.cible).textContent;
+      var fini=function(){b.textContent='Copié ✓';setTimeout(function(){b.textContent='Copier'},1600)};
+      if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(fini,function(){secours(t);fini()})}else{secours(t);fini()}
+    });
+  });
+  function secours(t){var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy')}catch(e){}a.remove()}
+  montre(i,false);
+})();
+</script>
+</body>
+</html>
